@@ -1,275 +1,261 @@
-# Cinephile --- Movie Discovery & Personal Watchlist
 
-```{=html}
-<p align="center">
-```
-`<strong>`{=html}Discover movies. Explore stories. Build your personal
-watchlist.`</strong>`{=html}
-```{=html}
-</p>
-```
-```{=html}
-<p align="center">
-```
-`<img src="https://img.shields.io/badge/Java-17-orange?logo=openjdk" alt="Java 17">`{=html}
-`<img src="https://img.shields.io/badge/Spring%20Boot-3.0.6-6DB33F?logo=springboot" alt="Spring Boot 3.0.6">`{=html}
-`<img src="https://img.shields.io/badge/Thymeleaf-Server--side%20rendering-005F0F?logo=thymeleaf" alt="Thymeleaf">`{=html}
-`<img src="https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white" alt="MySQL">`{=html}
-`<img src="https://img.shields.io/badge/API-TMDB-01B4E4" alt="TMDB API">`{=html}
-```{=html}
-</p>
-```
+# 🎬 Cinephile
 
-------------------------------------------------------------------------
+### A Movie Discovery and Management Web Application
 
-## Overview
+Cinephile is a web application that allows users to discover movies, explore detailed movie information, search by title or genre, and manage their personal movie collections.
 
-**Cinephile** is a movie discovery and management web application
-developed with **Java and Spring Boot**. It provides users with a place
-to explore movies, search for titles by name or genre, consult detailed
-movie information, and organize their own movie collections.
+Built with **Java 17, Spring Boot, Thymeleaf, and MySQL**, the application integrates the **TMDB API** to retrieve movie information.
 
-The application integrates the **The Movie Database (TMDB) API** to
-retrieve movie data and displays it through dynamic server-side web
-pages built with **Thymeleaf**. Authenticated users can save favorites,
-maintain a watchlist, mark movies as watched, and interact with movie
-reviews.
+---
 
-## Key features
+## 📸 Application Preview
 
-### 1. User authentication
+### 1. Authentication
 
--   Create a user account.
--   Sign in with registered credentials.
--   Sign out securely.
--   Authentication and access control handled with Spring Security.
+Users can create an account and securely log in to access the application.
 
-### 2. Movie discovery
+**Login**
 
-Browse several movie collections: - **Popular Movies** --- discover
-popular titles. - **Now Playing** --- explore movies currently
-playing. - **Top Rated** --- find highly rated movies. - **Upcoming**
---- preview upcoming releases.
+![Login](screenshots/01-login.png)
 
-### 3. Movie search
+**Registration**
 
--   Search for movies by title.
--   Browse movies by selecting a genre.
--   Display results matching the selected search criteria.
+![Registration](screenshots/02-registration.png)
 
-### 4. Movie details and related content
+### 2. Movie Discovery
 
-For each selected movie, the application provides: - Title, release
-date, popularity, genres, overview and poster. - Cast information,
-including actor names and characters. - Access to the movie trailer. -
-User reviews and ratings, with the possibility to submit a review. -
-Similar or recommended movies.
+The home page provides access to different movie categories:
 
-### 5. Personal movie collection
+- Popular
+- Currently Playing
+- Top Rated
+- Upcoming
 
--   Add movies to and remove movies from **Favorites**.
--   Add movies to and remove movies from the **Watchlist**.
--   Mark movies as already watched.
--   Navigate from a personal list to the corresponding movie details.
+![Home Page](screenshots/03-home.png)
 
-## Screenshots
+### 3. Movie Details
 
-The following screenshots are taken from the application's
-implementation section in the project report.
+Users can explore detailed information about each movie, including its release date, popularity, genres, poster, cast, and trailer.
 
-### Authentication
+They can also:
+- Add or remove movies from their favorites.
+- Add movies to their watchlist.
+- Read and submit reviews and ratings.
+- Discover similar movies.
 
-  ------------------------------------------------------------------------------------
-  Login                                  Registration
-  -------------------------------------- ---------------------------------------------
-  ![Login                                ![Registration
-  interface](screenshots/01-login.png)   interface](screenshots/02-registration.png)
+![Movie Details](screenshots/04-movie-details.png)
 
-  ------------------------------------------------------------------------------------
+### 4. Movie Search
 
-### Home page and movie discovery
+Find movies using their title or genre.
 
-![Home page showing movie collections](screenshots/03-home.png)
+**Search by title**
 
-The home page gives users access to popular, currently playing,
-top-rated and upcoming movies.
+![Search by Title](screenshots/05-search-by-title.png)
 
-### Movie details
+**Search by genre**
 
-![Movie details interface](screenshots/04-movie-details.png)
+![Search by Genre](screenshots/06-search-by-genre.png)
 
-The details page brings together movie information and related content
-such as cast, reviews, trailer access and similar movie suggestions.
+### 5. Personal Movie Collections
 
-### Search
+**Favorites**
 
-  -----------------------------------------------------------------------------------------
-  Search by title                              Search by genre
-  -------------------------------------------- --------------------------------------------
-  ![Search by                                  ![Search by
-  title](screenshots/05-search-by-title.png)   genre](screenshots/06-search-by-genre.png)
+Keep track of movies you like.
 
-  -----------------------------------------------------------------------------------------
+![Favorites](screenshots/07-favorites.png)
 
-### Personal movie lists
+**Watchlist**
 
-  -------------------------------------------------------------------------------------
-  Favorites                                  Watchlist
-  ------------------------------------------ ------------------------------------------
-  ![Favorites                                ![Watchlist
-  interface](screenshots/07-favorites.png)   interface](screenshots/08-watchlist.png)
+Save movies you want to watch and mark them as watched.
 
-  -------------------------------------------------------------------------------------
+![Watchlist](screenshots/08-watchlist.png)
 
-### Logout
+### 6. Logout
 
-![Logout interface](screenshots/09-logout.png)
+Users can securely log out of their accounts.
 
-## Technology stack
+![Logout](screenshots/09-logout.png)
 
-  Category                          Technologies
-  --------------------------------- ---------------------------------
-  Programming language              Java 17
-  Backend framework                 Spring Boot 3
-  Web interface                     Thymeleaf, HTML, CSS
-  Authentication and security       Spring Security
-  Database                          MySQL
-  Persistence                       Spring Data JPA
-  External movie data               TMDB API
-  HTTP client                       Spring WebClient
-  Build and dependency management   Maven
-  Local development environment     Spring Tools for Eclipse, XAMPP
+---
 
-## Architecture
+## ✨ Main Features
 
-The application is organized into layers, each with a distinct
-responsibility:
+- User registration and authentication.
+- Movie discovery through different categories.
+- Movie search by title and genre.
+- Detailed movie information.
+- Movie trailers and cast information.
+- Favorites management.
+- Personal watchlist management.
+- User reviews and ratings.
+- Similar movie recommendations.
+- Logout functionality.
 
--   **Controllers** --- receive web requests and manage application
-    navigation.
--   **Services** --- implement application logic and coordinate
-    operations.
--   **Repositories** --- handle persistence and database access.
--   **Entities** --- represent the application's persistent data.
--   **Thymeleaf templates** --- render dynamic HTML pages on the server
-    side.
--   **TMDB API integration** --- retrieves movie information from an
-    external data source.
+---
 
-This separation helps keep the application structured, maintainable and
-easier to evolve.
+## 🛠️ Technologies Used
 
-## Getting started
+| Category | Technologies |
+|---|---|
+| Backend | Java 17, Spring Boot 3.0.6 |
+| Frontend | Thymeleaf, HTML, CSS |
+| Database | MySQL |
+| ORM | Spring Data JPA, Hibernate |
+| Security | Spring Security |
+| External API | TMDB API |
+| HTTP Client | Spring WebClient |
+| Build Tool | Maven |
+
+---
+
+## 🏗️ Application Architecture
+
+The application follows a layered architecture to separate responsibilities and improve maintainability.
+
+- **Controller Layer:** Handles incoming HTTP requests.
+- **Service Layer:** Contains application business logic.
+- **Repository Layer:** Manages database operations through Spring Data JPA.
+- **Entity Layer:** Defines the application's database entities.
+- **View Layer:** Uses Thymeleaf templates to render the user interface.
+
+---
+
+## ⚙️ Installation and Setup
 
 ### Prerequisites
 
-Make sure the following tools are available:
+Make sure you have installed:
 
--   Java Development Kit (JDK) 17.
--   MySQL server.
--   A TMDB API key.
--   Maven, or use the Maven Wrapper included in this repository.
+- Java JDK 17
+- MySQL
+- Git
+- A TMDB API key
 
 ### 1. Clone the repository
 
-``` bash
+```bash
 git clone https://github.com/Wissal-dev28/Cinephile.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
 cd Cinephile
 ```
 
-### 2. Configure the application
+### 3. Create the MySQL database
 
-The application configuration expects these environment variables:
+Create a database in MySQL for the application.
 
-  Variable         Description
-  ---------------- --------------------------------------------
-  `DB_URL`         JDBC connection URL for the MySQL database
-  `DB_USERNAME`    MySQL username
-  `DB_PASSWORD`    MySQL password
-  `TMDB_API_KEY`   TMDB API key
+```sql
+CREATE DATABASE cinephile;
+```
 
-Set the variables in your operating system or in your IDE's run
-configuration. Do not commit real credentials to Git.
+### 4. Configure environment variables
 
-Example placeholders:
+The application requires the following environment variables:
 
-``` text
-DB_URL=jdbc:mysql://localhost:3306/your_database
+| Variable | Description |
+|---|---|
+| `DB_URL` | MySQL database connection URL |
+| `DB_USERNAME` | MySQL username |
+| `DB_PASSWORD` | MySQL password |
+| `TMDB_API_KEY` | Your TMDB API key |
+
+Example configuration:
+
+```text
+DB_URL=jdbc:mysql://localhost:3306/cinephile
 DB_USERNAME=your_mysql_username
 DB_PASSWORD=your_mysql_password
 TMDB_API_KEY=your_tmdb_api_key
 ```
 
-Create the MySQL database first, and make sure the JDBC URL matches your
-local database configuration.
+Set these variables in your environment before launching the application.
 
-### 3. Run the application
+**Important:** Do not publish your database credentials or TMDB API key on GitHub.
 
-**Windows**
+### 5. Run the application
 
-``` bash
+On Windows:
+
+```bash
 mvnw.cmd spring-boot:run
 ```
 
-**macOS / Linux**
+On Linux or macOS:
 
-``` bash
+```bash
 ./mvnw spring-boot:run
 ```
 
-You can also import the project as a Maven project in Spring Tools for
-Eclipse and run the Spring Boot application from the IDE.
+### 6. Access the application
 
-When the application has started, open:
+Open your browser and navigate to:
 
-``` text
+```text
 http://localhost:8080
 ```
 
-## Security
+---
 
--   Keep database credentials and API keys outside the source code.
--   Use environment variables or a local configuration mechanism
-    excluded from version control.
--   Never publish real passwords, API keys or personal account
-    information.
--   The configuration values shown above are placeholders, not working
-    credentials.
+## 📁 Project Structure
 
-## Project structure
-
-``` text
+```text
 Cinephile/
+│
 ├── src/
-│   ├── main/
-│   │   ├── java/                 # Java application source code
-│   │   └── resources/
-│   │       ├── templates/        # Thymeleaf views
-│   │       └── application.properties
-│   └── test/                     # Application tests
-├── .mvn/                         # Maven Wrapper configuration
+│   └── main/
+│       ├── java/
+│       │   └── .../
+│       │       ├── controllers/
+│       │       ├── services/
+│       │       ├── repositories/
+│       │       ├── entities/
+│       │       └── config/
+│       │
+│       └── resources/
+│           ├── static/
+│           ├── templates/
+│           └── application.properties
+│
+├── screenshots/
+│   ├── 01-login.png
+│   ├── 02-registration.png
+│   ├── 03-home.png
+│   ├── 04-movie-details.png
+│   ├── 05-search-by-title.png
+│   ├── 06-search-by-genre.png
+│   ├── 07-favorites.png
+│   ├── 08-watchlist.png
+│   └── 09-logout.png
+│
+├── pom.xml
 ├── mvnw
 ├── mvnw.cmd
-├── pom.xml
-├── README.md
-└── screenshots/                  # README application screenshots
+└── README.md
 ```
 
-## Future improvements
+---
 
-Potential areas for further development include: - Expanding automated
-test coverage. - Improving responsive design and accessibility. - Adding
-pagination and more advanced search filters. - Further refining
-validation and error handling.
+## 🌐 External API
 
-## Author
+Movie information is retrieved using the [TMDB API](https://developer.themoviedb.org/docs).
 
-**Wissal**\
-[GitHub --- Wissal-dev28](https://github.com/Wissal-dev28)
+This project uses TMDB data but is not endorsed or certified by TMDB.
 
-## Movie data attribution
+---
 
-Movie information and images are provided by [The Movie Database
-(TMDB)](https://www.themoviedb.org/).
+## 👩‍💻 Author
 
-This project uses the TMDB API but is not endorsed or certified by TMDB.
+**Wissal**
+
+Full-Stack Java Developer
+
+- GitHub: [@Wissal-dev28](https://github.com/Wissal-dev28)
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository!
